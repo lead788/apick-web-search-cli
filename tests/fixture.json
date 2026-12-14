@@ -1,0 +1,40 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "한국 전자세금계산서 의무 발행"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/web_search": {
+      "results": [
+        {
+          "title": "전자세금계산서 안내",
+          "url": "https://example.com/e-invoice",
+          "snippet": "의무 발행 대상은 ..."
+        }
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "제목": "전자세금계산서 안내"
+  },
+  "expectedRows": [
+    {
+      "입력값": "한국 전자세금계산서 의무 발행",
+      "검색어": "한국 전자세금계산서 의무 발행",
+      "제목": "전자세금계산서 안내",
+      "주소": "https://example.com/e-invoice",
+      "발췌": "의무 발행 대상은 ...",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/web_search"
+  ],
+  "expectedFirstParams": {
+    "query": "한국 전자세금계산서 의무 발행",
+    "limit": "10"
+  }
+}

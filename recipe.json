@@ -1,0 +1,66 @@
+{
+  "id": "apick-web-search-cli",
+  "bin": "web-search-cli",
+  "title": "웹 검색 명령줄 도구",
+  "description": "검색어로 웹을 검색해 제목·주소·발췌문을 표로 받습니다. 조사 자동화의 기본 도구입니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "site",
+      "help": "이 사이트 안에서만 검색"
+    },
+    {
+      "name": "count",
+      "help": "결과 수",
+      "default": "10"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_search",
+      "params": {
+        "query": "{input}",
+        "site": "{opt.site}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "검색어",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "url"
+      ]
+    },
+    {
+      "name": "발췌",
+      "path": [
+        "snippet",
+        "description"
+      ],
+      "fmt": "cut:80"
+    }
+  ],
+  "rows": {
+    "path": [
+      "results"
+    ]
+  }
+}
